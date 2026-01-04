@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Gouni Jigsaw Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="windows-only-message" class="windows-only-message hidden">
+        <div class="windows-only-content">
+            <div class="windows-icon">🪟</div>
+            <h1>Windows Required</h1>
+            <p>This application is designed exclusively for Windows operating systems.</p>
+            <p class="os-info">Detected OS: <span id="detected-os">Checking...</span></p>
+            <p class="os-warning">Please access this application from a Windows computer.</p>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+        <div class="menu-container">
+            <h1>Gouni Jigsaw Puzzle</h1>
+            
+            <div class="menu-section">
+                <label for="image-upload" class="upload-btn">
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                    <span>📷 Upload Image</span>
+                </label>
+                <div id="image-preview" class="image-preview"></div>
+            </div>
+
+            <div class="menu-section">
+                <button id="browse-categories-btn" class="btn btn-secondary">Categories</button>
+                <div class="categories-container hidden" id="categories-container">
+                    <div class="category-tabs" id="category-tabs"></div>
+                    <div class="category-images" id="category-images"></div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty">
+                    <option value="25">25 Pieces (Easy)</option>
+                    <option value="50">50 Pieces (Medium)</option>
+                    <option value="75">75 Pieces (Hard)</option>
+                    <option value="100">100 Pieces (Expert)</option>
+                </select>
+            </div>
+
+            <div class="menu-section records-section">
+                <h3 class="records-title">🏆 Best Records</h3>
+                <div id="records-display" class="records-display"></div>
+                <button id="view-history-btn" class="btn btn-small" style="width: 100%; margin-top: 10px;">📜 View Record History</button>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="start-btn" class="btn btn-primary">Start Game</button>
+                <button id="previous-games-btn" class="btn btn-secondary">Previous Games</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <button id="back-btn" class="btn btn-small">← Back</button>
+            <h2 id="game-title">Jigsaw Puzzle</h2>
+            <div class="timer-container">
+                <span class="timer-label">Time:</span>
+                <span id="timer-display" class="timer-display">10:00</span>
+            </div>
+            <button id="reset-btn" class="btn btn-small">Reset</button>
+        </div>
+        
+        <div class="game-container">
+            <div id="puzzle-board" class="puzzle-board"></div>
+            <div id="pieces-container" class="pieces-container">
+                <h3>Puzzle Pieces</h3>
+                <div id="pieces-area" class="pieces-area"></div>
+            </div>
+        </div>
+
+        <div id="win-message" class="win-message hidden">
+            <div class="win-content">
+                <h2>🎉 Congratulations! 🎉</h2>
+                <p>You completed the puzzle!</p>
+                <div id="win-stats" class="win-stats">
+                    <p class="completion-time">Time: <span id="completion-time-display">--:--</span></p>
+                    <p id="record-status" class="record-status"></p>
+                    <p class="best-time">Best Time: <span id="best-time-display">--:--</span></p>
+                </div>
+                <div class="win-buttons">
+                    <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                    <button id="go-to-menu-btn" class="btn btn-secondary">Go to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="previous-games-screen" class="screen">
+        <div class="previous-games-container">
+            <h1>Previous Games</h1>
+            <button id="back-from-previous-btn" class="btn btn-small">← Back</button>
+            <div id="previous-games-list" class="previous-games-list"></div>
+        </div>
+    </div>
+
+    <div id="record-history-screen" class="screen">
+        <div class="record-history-container">
+            <h1>Record History</h1>
+            <button id="back-from-history-btn" class="btn btn-small">← Back</button>
+            <div id="record-history-list" class="record-history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
